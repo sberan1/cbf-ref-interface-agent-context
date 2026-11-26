@@ -20,7 +20,7 @@ Aplikace staví nad daty ČBF, primárně o rozhodčích (delegace, zápasy, kom
 5. **Sync plán:**
    - bootstrap všech sezón sekvenčně s pauzami mezi requesty,
    - denně: struktura (soutěže, fáze) + zápasy aktivních fází,
-   - častěji: game detail v okně −3 / +14 dní od data zápasu,
+   - častěji: game detail v okně −3 / +21 dní od data zápasu (do 2026-11-26 +14, ADR 0005),
    - po odehrání: plný detail + statistiky + tabulky,
    - detekce změn hashem payloadu (neměněné payloady se znovu nenormalizují).
 

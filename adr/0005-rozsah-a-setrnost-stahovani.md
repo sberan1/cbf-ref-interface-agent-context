@@ -36,12 +36,15 @@ Uživatel chce integrovat zhruba 20 sezón zpět a ukládat všechno. ČBF žád
 | --- | --- |
 | divs, phases, games, table, v1 sched | 20 h (běh `daily`) |
 | seasonList, v1 divs | 24 h |
-| game detail | podle stavu zápasu (přepočítá se po každém stažení, i když se obsah nezměnil): odehraný a starší než 3 dny → nikdy (nepotvrzený výsledek se kontroluje ještě 14 dní); v okně −3/+14 dní → 12 h (stejně jako `window`); dál v budoucnu → 7 dní; bez data nebo neodehraný → 3 dny |
+| game detail | podle stavu zápasu (přepočítá se po každém stažení, i když se obsah nezměnil): odehraný a starší než 3 dny → nikdy (nepotvrzený výsledek se kontroluje ještě 14 dní); v okně −3/+21 dní → 12 h (stejně jako `window`; do 2026-11-26 +14 dní); dál v budoucnu → 7 dní; bez data nebo neodehraný → 3 dny |
 | team | 7 dní |
 | teamplayers | 3 dny |
 
 - **Historické sezóny** (rok < aktuální) se považují za neměnné: stáhnou se jednou (`next_due_at = NULL`). Znovu jen přes `--force`, který se u rekurzivní úlohy propaguje na celý podstrom.
 - **Plány:** `bootstrap` jednorázově, `daily` 1× denně (cron), `window` po několika hodinách (cron, detail zápasu se znovu stáhne, pokud je starší než `CBF_WINDOW_MAX_AGE_HOURS=12`).
+- **Okno −3/+21 dní** (`WINDOW_DAYS_AHEAD` v `refresh-policy.ts`, rozšířeno 2026-11-26 z +14 dní):
+  - Uživatel měl delegaci na 10. 12. několik dní před tím, než se zápas dostal do 14denního okna. Mimo okno se detail kontroluje jen jednou týdně, takže delegace zveřejněná v tu dobu se mohla objevit až o týden později.
+  - Okno o 7 dní delší znamená zhruba o 40 % víc stažení detailů v okně.
 - **Priority:** window > daily > bootstrap. Bootstrap jde od nejnovější sezóny, takže nedávná historie je použitelná nejdřív.
 
 ### Odhad objemu (neověřeno)
