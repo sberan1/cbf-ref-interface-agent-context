@@ -35,6 +35,7 @@ Znalostní báze pro projekt **Cz.basketball referee interface** – rozhraní n
 | [PDR 0004](pdr/0004-vlastni-zapasy-dane-filtry.md) | Accepted | Vlastní zápasy, odměny po kalendářních letech, filtry kolegů a týmů |
 | [PDR 0005](pdr/0005-vyuctovani-po-dnech.md) | Accepted | Vyúčtování po dnech |
 | [PDR 0006](pdr/0006-kalendar-zapasu.md) | Accepted | Kalendář zápasů (iCal) |
+| [PDR 0007](pdr/0007-hledani-nahrady.md) | Accepted | Hledání náhrady (předání utkání) |
 
 History: [20260923 – analýza exportu](history/20260923-analyza-cbf-exportu.md), [20261014 – scaffold ingestu](history/20261014-scaffold-cbf-ingestu.md).
 
