@@ -56,7 +56,7 @@ Rozhodčí dostává za každý odřízený zápas odměnu podle soutěže. Chce
    | Praha | 2026/27 | `document`, verze 3 z 30. 9. 2026 (+100 Kč), od začátku sezóny (potvrdil rozhodčí) |
    | ČBF ligy a NRL | 2017/18–2022/23 | `assumed` = 2023/24 |
    | ČBF ligy a NRL | 2023/24–31. 12. 2026 | `document` (2024/25 odvozeno, okolní sezóny jsou shodné) |
-   | ČBF ligy a NRL | od 1. 1. 2027 | `document` podle zápisu; NRL beze změny |
+   | ČBF ligy a NRL | od 1. 1. 2027 | `document`: zápis VV, potvrzeno přehledem 2026/27 verze 4 (aktualizace k 1. 1. 2027); NRL beze změny |
    | Český pohár mužů | od 2025/26 | `document` |
    | Český pohár žen | od 2026/27 | `document` |
 
