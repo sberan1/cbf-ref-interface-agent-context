@@ -67,6 +67,7 @@ K odměnám za řízení patří náhrady: cestovné, stravné a příplatek za 
      | 2024 | 140 / 212 / 333 | 398/2023 Sb. |
      | 2025 | 148 / 225 / 353 | přehled 2025/26 |
      | 2026 | 155 / 236 / 370 | přehled 2026/27, 573/2025 Sb. |
+     | 2027 | 162 / 245 / 385 | přehled 2026/27 v4, e-mail ČABR o zvýšení od 1. 1. 2027 |
 
      Historické sazby jsou doplněné na žádost uživatele 2026-10-14. Stránky MPSV nebyly ze sandboxu dostupné, hodnoty jsou z textů vyhlášek citovaných ve výsledcích vyhledávání (MPSV, ucetniportal.cz, sagit.cz, finance.cz).
 
