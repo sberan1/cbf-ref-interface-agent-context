@@ -28,7 +28,7 @@ Uživatel chce „monitoring pro Grafanu na co nejvíc míst“. Prometheus a Gr
    - Výchozí metriky Node.js (paměť, event loop, GC).
 3. **Známé kombinace štítků jsou předvyplněné nulou.** `increase()` jinak první událost nové řady nevidí a alert na první chybu by nevystřelil.
 4. **RabbitMQ** má vestavěný plugin `rabbitmq_prometheus` (port 15692): `/metrics` pro celý uzel a `/metrics/detailed` pro zprávy a konzumenty po frontách (dead-letter). **Postgres** přes `postgres-exporter` s rolí `cbf_monitor` (`pg_monitor`, bez přístupu k tabulkám). Spustí se jen s `POSTGRES_MONITOR_PASSWORD`.
-5. **Síť `cbf-ref-metrics`** (`METRICS_NETWORK`, externí, `deploy.sh` ji založí s `--internal`). Jsou v ní app, worker, scheduler, RabbitMQ a postgres-exporter s aliasy `cbf-ref-*`. Prometheus uživatele se do ní připojí. Nic dalšího ze stacku (DB, OpenSearch, MongoDB) v ní není.
+5. **Síť `cbf-ref-metrics`** (`METRICS_NETWORK`, externí, `deploy.sh` ji založí s `--internal`). Jsou v ní app, worker, scheduler, RabbitMQ a postgres-exporter s aliasy `cbf-ref-*`. Nic dalšího ze stacku (DB, OpenSearch, MongoDB) v ní není. Prometheus uživatele běží v Dockeru (potvrdil uživatel 2027-01-01) a do sítě se připojí jako externí síť ve svém compose. Porty metrik se proto na host nepublikují.
 6. **Soubory pro uživatele** v `deploy/monitoring/` (na VPS se nenahrávají):
    - `prometheus-scrape.yml`: úryvek `scrape_configs` s joby `cbf-ref-*`,
    - `prometheus-rules.yml`: 13 alertů ve formátu Promethea. Jdou do Prometheus/Alertmanageru, nebo importem do Grafana-managed alertů.
@@ -54,8 +54,4 @@ Uživatel chce „monitoring pro Grafanu na co nejvíc míst“. Prometheus a Gr
 - \+ Alerty na chyby, výpadky syncu, blokaci ČBF, dead-letter, útoky na přihlášení a kalendář.
 - \+ Metriky nenesou osobní údaje: štítky jsou route, pravidla, názvy událostí a endpointů.
 - − Prometheus v síti `cbf-ref-metrics` vidí i port 3000 aplikace a management RabbitMQ (s heslem).
-- − Prometheus mimo Docker se do `--internal` sítě nedostane. Bude potřeba publikovat porty na `127.0.0.1`.
-
-## Otevřené otázky
-
-- Kde přesně běží Prometheus uživatele (kontejner a jeho síť). Výchozí předpoklad: kontejner, který se připojí do `cbf-ref-metrics`.
+- − Prometheus mimo Docker by se do `--internal` sítě nedostal. Při přesunu Promethea na host by bylo potřeba publikovat porty metrik na `127.0.0.1`.
