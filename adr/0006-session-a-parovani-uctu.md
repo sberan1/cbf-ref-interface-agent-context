@@ -1,6 +1,6 @@
 # 0006 – Session a párování účtu s rozhodčím
 
-- **Status:** Accepted (přihlášení a párování nahrazuje [ADR 0008](0008-ucty-google-oauth-schvalovani.md), session platí dál)
+- **Status:** Accepted (přihlášení a párování nahrazuje [ADR 0008](0008-ucty-google-oauth-schvalovani.md), session platí dál s doplňky z [ADR 0013](0013-session-max-delka-odhlaseni-vsude.md))
 - **Datum:** 2026-10-14
 - **Související:** [PDR 0001](../pdr/0001-prihlaseni-a-dashboard-rozhodciho.md), [ADR 0002](0002-stack-sveltekit-drizzle-postgres.md)
 
@@ -28,7 +28,7 @@ PDR 0001 chce jednoduché přihlášení výběrem rozhodčího bez hesla. Stack
 
 - \+ Jednoduché, auditovatelné, bez dalších služeb.
 - − Bez hesla (vědomě, PDR 0001). Přidání hesla znamená sloupec v `app.user` a krok v login action, model session zůstává.
-- − Expirované session je potřeba občas mazat (`deleteExpiredSessions`), zatím se mažou jen při pokusu o použití.
+- − Expirované session je potřeba občas mazat (`deleteExpiredSessions`). Od 2027-01-01 to dělá scheduler každou hodinu a klouzavé prodlužování má strop 30 dní od přihlášení ([ADR 0013](0013-session-max-delka-odhlaseni-vsude.md)).
 
 ## Otevřené otázky
 

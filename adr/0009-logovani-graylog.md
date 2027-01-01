@@ -2,7 +2,7 @@
 
 - **Status:** Accepted
 - **Datum:** 2026-10-14
-- **Související:** [ADR 0007](0007-nasazeni-docker-vps.md), [ADR 0008](0008-ucty-google-oauth-schvalovani.md), [PDR 0003](../pdr/0003-cestovne-stravne-vsedni-den.md)
+- **Související:** [ADR 0007](0007-nasazeni-docker-vps.md), [ADR 0008](0008-ucty-google-oauth-schvalovani.md), [PDR 0003](../pdr/0003-cestovne-stravne-vsedni-den.md); bezpečnostní události doplňuje [ADR 0012](0012-bezpecnostni-logovani.md), síť pro sdílený RabbitMQ [ADR 0015](0015-sit-pro-sdileny-rabbitmq.md)
 
 ## Kontext
 

@@ -18,7 +18,7 @@ Přihlášení výběrem rozhodčího bez hesla (PDR 0001) stačilo, dokud aplik
 2. **Model** (schéma `app`):
    - `user`: e-mail (unique), jméno, avatar, `role` (`user` / `admin`), `status` (`pending` / `approved` / `rejected`), `requested_official_id`, `official_id` (unique, nastaví ho až schválení), kdo a kdy rozhodl, bydliště (PDR 0003).
    - `oauth_account`: (`provider`, `provider_user_id`) → `user`. Další poskytovatel jde přidat bez změny schématu.
-   - Session zůstávají podle ADR 0006: hash tokenu v DB, klouzavých 30 dní.
+   - Session zůstávají podle ADR 0006: hash tokenu v DB, klouzavých 30 dní, nejvýš 30 dní od přihlášení ([ADR 0013](0013-session-max-delka-odhlaseni-vsude.md)).
 3. **Role podle `ADMIN_EMAILS`** (env, čárkami oddělené e-maily). Role se nastavuje při každém přihlášení, env je zdroj pravdy.
 4. **Tok:**
    - Google → nový účet `pending` → `/pair` (vyhledání se a „To jsem já“, uloží `requested_official_id`) → `/pending` → správce na `/admin` schválí → `/dashboard`.
@@ -26,6 +26,7 @@ Přihlášení výběrem rozhodčího bez hesla (PDR 0001) stačilo, dokud aplik
    - Správce se při výběru svého záznamu schválí sám.
    - Správce může schválit i jiné ID, zamítnout nebo zrušit spárování.
    - Rozhodčího spárovaného s jiným účtem nejde vybrat.
+   - **Vyhledávání na `/pair` před schválením je záměr** (potvrdil uživatel 2027-01-01): nový a čekající účet se musí najít, aby mohl požádat. Vidí jméno, ID a skupinu rozhodčího, počet zápasů a datum posledního, žádné výdělky ani delegace. **Zamítnutý účet** už nemůže vyhledávat ani žádat znovu (`/pair` ho pošle na `/pending` a zaloguje `authz.denied` s `reason: rejected`, [ADR 0012](0012-bezpecnostni-logovani.md)). Vrátit ho k výběru může jen správce tlačítkem „Povolit nový výběr“ (stav `pending`).
 5. **Ochrana stránek:** `requireApproved` / `requireAdmin` v `load` a v actions. `landingPath` posílá každý stav účtu na jeho stránku. Layout posílá do prohlížeče jen to, co potřebuje hlavička.
 6. **Migrace `0002`** smaže staré účty bez e-mailu a jejich session. Neobsahovaly nic než spárování.
 

@@ -29,6 +29,12 @@ Znalostní báze pro projekt **Cz.basketball referee interface** – rozhraní n
 | [ADR 0008](adr/0008-ucty-google-oauth-schvalovani.md) | Accepted | Účty přes Google OAuth se schvalováním správcem |
 | [ADR 0009](adr/0009-logovani-graylog.md) | Accepted | Logování do Graylogu |
 | [ADR 0010](adr/0010-kalendar-tajna-adresa.md) | Accepted | Kalendářový feed: tajná adresa místo přihlášení |
+| [ADR 0011](adr/0011-limity-pozadavku-ip-klienta.md) | Accepted | Limity požadavků a IP klienta za proxy |
+| [ADR 0012](adr/0012-bezpecnostni-logovani.md) | Accepted | Bezpečnostní logování (stálé názvy událostí, bez citlivých údajů) |
+| [ADR 0013](adr/0013-session-max-delka-odhlaseni-vsude.md) | Accepted | Session: nejvýš 30 dní, odhlášení ze všech zařízení, úklid |
+| [ADR 0014](adr/0014-bezpecnostni-hlavicky-csp.md) | Accepted | Bezpečnostní hlavičky a CSP (report-only) |
+| [ADR 0015](adr/0015-sit-pro-sdileny-rabbitmq.md) | Accepted | Samostatná síť pro sdílený RabbitMQ |
+| [ADR 0016](adr/0016-metriky-prometheus-grafana.md) | Accepted | Metriky pro existující Prometheus a Grafanu |
 | [PDR 0001](pdr/0001-prihlaseni-a-dashboard-rozhodciho.md) | Accepted | Přihlášení výběrem rozhodčího a dashboard v1 |
 | [PDR 0002](pdr/0002-odmeny-rozhodcich.md) | Accepted | Odměny rozhodčích na dashboardu |
 | [PDR 0003](pdr/0003-cestovne-stravne-vsedni-den.md) | Accepted | Cestovné, stravné a náhrada za všední den |
